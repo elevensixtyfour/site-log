@@ -36,8 +36,9 @@ android {
         //          0.9.1 GitHub updates read /releases/latest (the list endpoint can lag on new repos)
         //          0.9.2 no crash when the shutter is tapped before the camera has started
         //          0.9.3 updates come only from GitHub Releases (no other release server)
-        versionCode = 16
-        versionName = "0.9.3"
+        //          0.9.4 no explainer under the description box when adding a site by hand
+        versionCode = 17
+        versionName = "0.9.4"
     }
 
     buildTypes {

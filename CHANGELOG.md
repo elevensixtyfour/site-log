@@ -2,6 +2,9 @@
 
 Each release is tagged `v<version>` on GitHub, with `SiteLog-v<version>.apk` attached.
 
+## 0.9.4 — 2 Dec 2026
+- Adding a site by hand: removed the explainer text under the description box.
+
 ## 0.9.3 — 2 Dec 2026
 - Updates now come only from GitHub Releases. The app no longer contacts any other server.
 

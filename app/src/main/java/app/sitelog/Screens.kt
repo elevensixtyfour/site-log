@@ -354,7 +354,6 @@ fun SiteDialog(existing: Site?, onDismiss: () -> Unit, onRenamed: (String) -> Un
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                     minLines = 2, colors = fqFieldColors(), modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
-                if (manual) Text("${if (pre) "Pre-apps aren't" else "${mode.label} cases aren't"} on the planning portal, so type the address and description in. They go on the PDF front page.", style = MaterialTheme.typography.labelSmall, color = Ink.Grey, modifier = Modifier.padding(top = 6.dp))
                 OutlinedTextField(
                     value = notes, onValueChange = { notes = it },
                     label = { Text("Site notes (optional, on the PDF front page)") },

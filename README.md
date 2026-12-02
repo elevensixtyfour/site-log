@@ -20,7 +20,7 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center"><b>Current version: 0.9.3</b></p>
+<p align="center"><b>Current version: 0.9.4</b></p>
 
 ---
 
