@@ -16,7 +16,7 @@ android {
         targetSdk = 35
         // Bump BOTH on every new build: versionCode +1, versionName up a step.
         // History: 0.1 first version (sites by WL/20XX/XXXXX reference, in-app camera with location + time,
-        //              gallery import, captions, PDF report, save to OneDrive / share, Open Updater)
+        //              gallery import, captions, PDF report, save to OneDrive / share, in-app updates)
         //          0.2 shutter on a right-hand rail; "Upload to OneDrive" hands the PDF to the OneDrive app's Upload
         //              screen (OneDrive doesn't appear in Android's save screen), asks afterwards whether it uploaded
         //          0.3 camera rebuilt: controls in the black margins beside the picture (no band over it in landscape),
@@ -31,12 +31,13 @@ android {
         //          0.7   site notes card on each site; notes printed in a box on the PDF front page (overflow carries on to the next page)
         //          0.7.1 references on My sites shrink to one line; long-press a visit in the calendar for a ✕ that removes it
         //          0.8   pre-apps (PRE/2026/00264): no portal lookup, address and description typed in, shown on the PDF
-        //          0.9   modes (Planning / Building Control / Planning Enforcement, separate lists); updates from GitHub and Open Updater;
+        //          0.9   modes (Planning / Building Control / Planning Enforcement, separate lists); updates from GitHub;
         //                About in Settings; release builds (not debuggable) signed with the Site Log key (rotated from the debug key)
         //          0.9.1 GitHub updates read /releases/latest (the list endpoint can lag on new repos)
         //          0.9.2 no crash when the shutter is tapped before the camera has started
-        versionCode = 15
-        versionName = "0.9.2"
+        //          0.9.3 updates come only from GitHub Releases (no other release server)
+        versionCode = 16
+        versionName = "0.9.3"
     }
 
     buildTypes {

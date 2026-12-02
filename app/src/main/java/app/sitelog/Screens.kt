@@ -739,13 +739,13 @@ fun SettingsScreen(onBack: () -> Unit) {
             SectionHeader("Appearance")
             ToggleRow("Dark mode", null, dark, Store::setDarkMode)
             SectionHeader("Updates")
-            ToggleRow("Check automatically", "From GitHub, and from Open Updater over Tailscale.", autoUpdate) { autoUpdate = it; Store.setAutoUpdate(it) }
+            ToggleRow("Check automatically", "Checks GitHub for a new version.", autoUpdate) { autoUpdate = it; Store.setAutoUpdate(it) }
             val latest = up.latest
             Text(
                 when {
                     up.checking -> "Checking…"
                     up.error != null -> up.error!!
-                    up.updateAvailable && latest != null -> "Version ${latest.version} is available (${latest.source})."
+                    up.updateAvailable && latest != null -> "Version ${latest.version} is available."
                     up.lastChecked > 0 -> "Up to date."
                     else -> "Version ${BuildConfig.VERSION_NAME}"
                 },

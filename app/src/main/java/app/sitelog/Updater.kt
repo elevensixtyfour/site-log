@@ -9,9 +9,6 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.IntentCompat
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -25,23 +22,17 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Checks two places for a newer Site Log release and installs it: GitHub releases (public, works anywhere)
- * and Open Updater (self-hosted, reachable only over Tailscale). Both serve GitHub's release JSON; releases
- * are tagged v<version> with a SiteLog-v<version>.apk asset. The newest version wins; if one source can't be
- * reached the other is used. Android only installs an update signed with the same key as the installed app.
+ * Checks GitHub for a newer Site Log release and installs it. Releases are tagged v<version> with a
+ * SiteLog-v<version>.apk asset, checked against GitHub's SHA-256 digest after download. Android only
+ * installs an update signed with the same key as the installed app.
  */
 object Updater {
     const val GITHUB_USER = "elevensixtyfour"
     const val GITHUB_REPO = "$GITHUB_USER/site-log"
     const val GITHUB_PAGE = "https://github.com/$GITHUB_REPO"
-    const val SERVER = "https://open-updater.tailca6287.ts.net"
 
-    /** Where releases come from, in order of preference when both have the same version. */
-    private val SOURCES = listOf(
-        "Open Updater" to "$SERVER/gh/repos/ou/site-log/releases?per_page=30",
-        // The latest published (not draft, not pre-release) release. GitHub's list endpoint can lag for days on new repos.
-        "GitHub" to "https://api.github.com/repos/$GITHUB_REPO/releases/latest",
-    )
+    /** The latest published (not draft, not pre-release) release. GitHub's list endpoint can lag for days on new repos. */
+    private const val LATEST_URL = "https://api.github.com/repos/$GITHUB_REPO/releases/latest"
     private const val AUTO_CHECK_EVERY_MS = 12 * 60 * 60 * 1000L
     private const val UA = "SiteLog-Android"
 
@@ -82,7 +73,7 @@ object Updater {
         }
     }
 
-    /** On app start, at most every 12 hours. Errors stay quiet (e.g. Tailscale off). */
+    /** On app start, at most every 12 hours. Errors stay quiet (e.g. no connection). */
     suspend fun autoCheck(ctx: Context) {
         if (!Store.autoUpdate(ctx)) return
         if (System.currentTimeMillis() - Store.lastUpdateCheck(ctx) < AUTO_CHECK_EVERY_MS) return
@@ -90,18 +81,9 @@ object Updater {
         _state.update { it.copy(error = null) }
     }
 
-    /** The newest release across all sources; fails only if every source fails. */
-    private suspend fun fetchLatest(): Release = coroutineScope {
-        val results = SOURCES.map { (name, url) -> async { name to runCatching { fetchFrom(name, url) } } }.awaitAll()
-        results.forEach { (name, r) -> r.exceptionOrNull()?.let { Diag.log("UPDATE", "$name: ${it.message}") } }
-        val found = results.mapNotNull { (_, r) -> r.getOrNull() }
-        // Highest version; on a tie the earlier (preferred) source, as maxWith keeps the first maximum.
-        found.maxWithOrNull { a, b -> compareVersions(a.version, b.version) }
-            ?: error(results.firstNotNullOfOrNull { it.second.exceptionOrNull()?.message } ?: "Couldn't check for updates.")
-    }
-
-    private fun fetchFrom(name: String, url: String): Release {
-        val conn = URL(url).openConnection() as HttpURLConnection
+    private fun fetchLatest(): Release {
+        val name = "GitHub"
+        val conn = URL(LATEST_URL).openConnection() as HttpURLConnection
         val body = try {
             conn.connectTimeout = 12_000
             conn.readTimeout = 20_000
@@ -115,14 +97,14 @@ object Updater {
                 else -> error("$name replied with error $code.")
             }
         } catch (e: java.io.IOException) {
-            error("Couldn't reach GitHub or Open Updater. Check your connection.")
+            error("Couldn't reach GitHub. Check your connection.")
         } finally {
             conn.disconnect()
         }
         return parseReleases(name, body)
     }
 
-    /** The newest usable release in a source's JSON: a list of releases (Open Updater) or one (GitHub's /releases/latest). */
+    /** The newest usable release in GitHub's JSON: one release (/releases/latest) or a list of them. */
     internal fun parseReleases(name: String, body: String): Release {
         val arr = body.trim().let { if (it.startsWith("{")) JSONArray().put(JSONObject(it)) else JSONArray(it) }
         val releases = (0 until arr.length()).map { arr.getJSONObject(it) }

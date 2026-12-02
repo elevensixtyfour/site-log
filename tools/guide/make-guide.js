@@ -156,7 +156,7 @@ const doc = new Document({
       p("Open the site and choose **Delete**. This removes the site and its photos from the phone only. PDFs already uploaded to OneDrive are not affected."),
 
       h1("11. Updates, About and problems"),
-      b("The app checks for updates on **GitHub**, and on Open Updater when the phone is on Tailscale, then offers whichever version is newest. Use **Check now** under Updates in Settings, then **Install**."),
+      b("The app checks for updates on **GitHub**, where every new version is published. Use **Check now** under Updates in Settings, then **Install**."),
       b("**About**, at the bottom of Settings, shows the version, a link to the project page on GitHub, and the credits."),
       b("If something goes wrong, open **Diagnostics** in Settings and use **Share log** to send it. The log leaves out site addresses and GPS positions."),
       figs([["about", "Updates and About in Settings", 190]]),

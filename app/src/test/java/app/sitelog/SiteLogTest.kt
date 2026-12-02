@@ -315,11 +315,11 @@ class UpdaterParseTest {
         assertTrue(r.apkUrl.endsWith("SiteLog-v0.9.apk"))
     }
 
-    @Test fun readsOpenUpdaterList() {
+    @Test fun readsReleaseList() {
         val list = """[{"tag_name":"v0.8","assets":[{"name":"SiteLog-v0.8.apk","size":1,"browser_download_url":"u8"}]},
             {"tag_name":"v0.9","assets":[{"name":"SiteLog-v0.9.apk","size":2,"browser_download_url":"u9"}]},
             {"tag_name":"v1.0","draft":true,"assets":[{"name":"SiteLog-v1.0.apk","size":3,"browser_download_url":"u10"}]}]"""
-        val r = Updater.parseReleases("Open Updater", list)
+        val r = Updater.parseReleases("GitHub", list)
         assertEquals("0.9", r.version)
         assertEquals("u9", r.apkUrl)
         assertNull(r.sha256)

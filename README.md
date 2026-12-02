@@ -4,7 +4,7 @@
 
 An Android app for council officers to photograph site visits, keep notes, and produce a PDF report for each case. Built for West Lindsey District Council's planning work, with modes for Building Control and Planning Enforcement.
 
-**Current version: 0.9.2**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+**Current version: 0.9.3**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
 📖 **[User guide (PDF)](docs/Site%20Log%20User%20Guide.pdf)**: how to set up and use the app, with screenshots. It is updated with every release. Also available as a [Word document](docs/Site%20Log%20User%20Guide.docx).
 
@@ -29,7 +29,7 @@ An Android app for council officers to photograph site visits, keep notes, and p
 
 Download `SiteLog-v<version>.apk` from [Releases](https://github.com/elevensixtyfour/site-log/releases) and install it. Android will ask you to allow installs from your browser or file manager.
 
-The app checks for updates on its own, in Settings → Updates. It checks GitHub Releases, and also the developer's private release server when the phone can reach it, then offers the newest version. Downloads from GitHub are checked against the release's SHA-256 checksum. Android installs an update only if it is signed with the same Site Log key as the installed app.
+The app checks for updates on its own, in Settings → Updates. It checks this repository's GitHub Releases and offers the newest version. Downloads are checked against the release's SHA-256 checksum. Android installs an update only if it is signed with the same Site Log key as the installed app.
 
 Requires Android 8.0 or later.
 
@@ -53,7 +53,7 @@ export JAVA_HOME=/path/to/jdk-17
 | `app/src/test/` | JVM unit tests |
 | `tools/make-icon.py` | Generates the launcher icon |
 | `tools/guide/make-guide.js`, `make-pdf.sh` | Build the user guide (Word, then PDF) |
-| `scripts/publish-release.sh` | Publishes a build to the developer's private release server |
+| `scripts/publish-release.sh` | Publishes a build as a GitHub release, with the user guide attached |
 
 ## Credits
 
