@@ -1,0 +1,25 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.idsig
+releases/
+
+# Local machine settings and secrets (signing keys live in ~/.config/sitelog, never here)
+local.properties
+*.jks
+*.keystore
+*.p12
+signing.properties
+
+# User guide: built locally; screenshots show test data and portal officer names
+docs/
+tools/guide/screenshots/
+tools/guide/node_modules/
+
+# Editors / OS
+.idea/
+*.iml
+.DS_Store
