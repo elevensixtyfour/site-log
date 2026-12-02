@@ -6,7 +6,7 @@ An Android app for council officers to photograph site visits, keep notes, and p
 
 **Current version: 0.9.2**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
-📖 **[User guide (Word)](docs/Site%20Log%20User%20Guide.docx)**: how to set up and use the app, with screenshots. It is updated with every release.
+📖 **[User guide (PDF)](docs/Site%20Log%20User%20Guide.pdf)**: how to set up and use the app, with screenshots. It is updated with every release. Also available as a [Word document](docs/Site%20Log%20User%20Guide.docx).
 
 ## What it does
 
@@ -52,7 +52,7 @@ export JAVA_HOME=/path/to/jdk-17
 | `app/src/main/java/app/sitelog/` | The app (Kotlin, Jetpack Compose). `Model.kt`: sites, references, modes and visits. `Camera.kt`, `SitePdf.kt` + `PdfWriter.kt` (the PDF), `Portal.kt` + `Applications.kt` (planning portal), `Updater.kt` |
 | `app/src/test/` | JVM unit tests |
 | `tools/make-icon.py` | Generates the launcher icon |
-| `tools/guide/make-guide.js` | Builds the Word user guide |
+| `tools/guide/make-guide.js`, `make-pdf.sh` | Build the user guide (Word, then PDF) |
 | `scripts/publish-release.sh` | Publishes a build to the developer's private release server |
 
 ## Credits
