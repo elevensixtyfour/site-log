@@ -33,8 +33,10 @@ android {
         //          0.8   pre-apps (PRE/2026/00264): no portal lookup, address and description typed in, shown on the PDF
         //          0.9   modes (Planning / Building Control / Planning Enforcement, separate lists); updates from GitHub and Open Updater;
         //                About in Settings; release builds (not debuggable) signed with the Site Log key (rotated from the debug key)
-        versionCode = 13
-        versionName = "0.9"
+        //          0.9.1 GitHub updates read /releases/latest (the list endpoint can lag on new repos)
+        //          0.9.2 no crash when the shutter is tapped before the camera has started
+        versionCode = 15
+        versionName = "0.9.2"
     }
 
     buildTypes {

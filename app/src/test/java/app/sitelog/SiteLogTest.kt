@@ -299,3 +299,29 @@ class WorkModeTest {
         assertEquals(0, Updater.compareVersions("0.9", "0.9.0"))
     }
 }
+
+class UpdaterParseTest {
+    // Trimmed from GitHub's real /releases/latest reply for v0.9.
+    private val ghLatest = """{"tag_name":"v0.9","name":"Site Log 0.9","draft":false,"prerelease":false,"body":"Notes",
+        "assets":[{"name":"SiteLog-v0.9.apk","size":9175897,
+        "browser_download_url":"https://github.com/elevensixtyfour/site-log/releases/download/v0.9/SiteLog-v0.9.apk",
+        "digest":"sha256:a034a754d2957aa13872b2c36df0f4c4c2aade81d2095590227a9c4f52ea6a08"}]}"""
+
+    @Test fun readsGithubLatest() {
+        val r = Updater.parseReleases("GitHub", ghLatest)
+        assertEquals("0.9", r.version)
+        assertEquals("GitHub", r.source)
+        assertEquals("a034a754d2957aa13872b2c36df0f4c4c2aade81d2095590227a9c4f52ea6a08", r.sha256)
+        assertTrue(r.apkUrl.endsWith("SiteLog-v0.9.apk"))
+    }
+
+    @Test fun readsOpenUpdaterList() {
+        val list = """[{"tag_name":"v0.8","assets":[{"name":"SiteLog-v0.8.apk","size":1,"browser_download_url":"u8"}]},
+            {"tag_name":"v0.9","assets":[{"name":"SiteLog-v0.9.apk","size":2,"browser_download_url":"u9"}]},
+            {"tag_name":"v1.0","draft":true,"assets":[{"name":"SiteLog-v1.0.apk","size":3,"browser_download_url":"u10"}]}]"""
+        val r = Updater.parseReleases("Open Updater", list)
+        assertEquals("0.9", r.version)
+        assertEquals("u9", r.apkUrl)
+        assertNull(r.sha256)
+    }
+}

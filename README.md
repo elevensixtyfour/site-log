@@ -4,7 +4,7 @@
 
 An Android app for council officers to photograph site visits, keep notes, and produce a PDF report for each case. Built for West Lindsey District Council's planning work, with modes for Building Control and Planning Enforcement.
 
-**Current version: 0.9**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+**Current version: 0.9.2**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
 ## What it does
 

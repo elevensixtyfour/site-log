@@ -2,6 +2,12 @@
 
 Each release is tagged `v<version>` on GitHub, with `SiteLog-v<version>.apk` attached.
 
+## 0.9.2 — 2 Dec 2026
+- Fixed a crash when the shutter was tapped before the camera had finished starting.
+
+## 0.9.1 — 2 Dec 2026
+- Update checks read GitHub's latest release directly, so new releases are found straight away.
+
 ## 0.9 — 2 Dec 2026
 - **Modes** (Settings → Mode): Planning, Building Control and Planning Enforcement. Each keeps its own sites and visits. Building Control and Enforcement take free-text references with the address and description typed in, never use the planning portal, and have no Applications tab. Their PDFs are headed with the mode's name.
 - **Updates from GitHub and Open Updater.** The app checks both and offers the newest version. GitHub downloads are checked against their SHA-256 checksum.

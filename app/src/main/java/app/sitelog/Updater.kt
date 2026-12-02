@@ -39,7 +39,8 @@ object Updater {
     /** Where releases come from, in order of preference when both have the same version. */
     private val SOURCES = listOf(
         "Open Updater" to "$SERVER/gh/repos/ou/site-log/releases?per_page=30",
-        "GitHub" to "https://api.github.com/repos/$GITHUB_REPO/releases?per_page=30",
+        // The latest published (not draft, not pre-release) release. GitHub's list endpoint can lag for days on new repos.
+        "GitHub" to "https://api.github.com/repos/$GITHUB_REPO/releases/latest",
     )
     private const val AUTO_CHECK_EVERY_MS = 12 * 60 * 60 * 1000L
     private const val UA = "SiteLog-Android"
@@ -118,7 +119,12 @@ object Updater {
         } finally {
             conn.disconnect()
         }
-        val arr = JSONArray(body)
+        return parseReleases(name, body)
+    }
+
+    /** The newest usable release in a source's JSON: a list of releases (Open Updater) or one (GitHub's /releases/latest). */
+    internal fun parseReleases(name: String, body: String): Release {
+        val arr = body.trim().let { if (it.startsWith("{")) JSONArray().put(JSONObject(it)) else JSONArray(it) }
         val releases = (0 until arr.length()).map { arr.getJSONObject(it) }
             .filter { !it.optBoolean("draft") && !it.optBoolean("prerelease") }
             .mapNotNull { r -> apkAsset(r)?.let { a -> r to a } }

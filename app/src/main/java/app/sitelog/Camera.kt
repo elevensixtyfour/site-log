@@ -189,13 +189,18 @@ fun CameraScreen(ref: String, onDone: () -> Unit) {
     }
 
     fun shoot() {
+        // A tap before the camera has finished starting makes CameraX throw "Camera not initialized".
+        if (!controller.isImageCaptureEnabled || controller.cameraInfo == null) {
+            Toast.makeText(ctx, "The camera is still starting. Try again in a moment.", Toast.LENGTH_SHORT).show()
+            return
+        }
         val file = Repo.newPhotoFile(ref)
         val loc = if (useLocation) tracker.current() else null
         val meta = ImageCapture.Metadata().apply { location = loc }
         val options = ImageCapture.OutputFileOptions.Builder(file).setMetadata(meta).build()
         busy++
         scope.launch { blink.snapTo(0.8f); blink.animateTo(0f, tween(250)) }
-        controller.takePicture(options, ContextCompat.getMainExecutor(ctx), object : ImageCapture.OnImageSavedCallback {
+        try { controller.takePicture(options, ContextCompat.getMainExecutor(ctx), object : ImageCapture.OnImageSavedCallback {
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
                 busy--
                 Diag.log("PHOTO", "$ref saved ${file.name} (${file.length() / 1024} KB, zoom ${"%.2f".format(zoom)}, EV index $evIndex, ${if (loc != null) "location ±${loc.accuracy.toInt()} m" else "no location"})")
@@ -207,7 +212,12 @@ fun CameraScreen(ref: String, onDone: () -> Unit) {
                 file.delete()
                 Toast.makeText(ctx, "Couldn't take the photo: ${e.message}", Toast.LENGTH_LONG).show()
             }
-        })
+        }) } catch (e: IllegalStateException) {
+            busy--
+            file.delete()
+            Diag.error("PHOTO", "$ref camera not ready", e)
+            Toast.makeText(ctx, "The camera is still starting. Try again in a moment.", Toast.LENGTH_SHORT).show()
+        }
     }
 
     BoxWithConstraints(
