@@ -6,6 +6,8 @@ An Android app for council officers to photograph site visits, keep notes, and p
 
 **Current version: 0.9.2**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
+📖 **[User guide (Word)](docs/Site%20Log%20User%20Guide.docx)**: how to set up and use the app, with screenshots. It is updated with every release.
+
 ## What it does
 
 - **Sites by reference.** Planning applications (`WL/2026/01234`) and pre-apps (`PRE/2026/00264`). Building Control and Enforcement cases take any reference you type.

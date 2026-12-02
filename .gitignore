@@ -15,7 +15,8 @@ local.properties
 signing.properties
 
 # User guide: built locally; screenshots show test data and portal officer names
-docs/
+docs/*
+!docs/Site Log User Guide.docx
 tools/guide/screenshots/
 tools/guide/node_modules/
 
