@@ -1,12 +1,28 @@
-<p align="center"><img src="tools/icon-preview.svg" width="96" alt="Site Log icon"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <img alt="Site Log" src=".github/assets/banner-light.png" width="760">
+  </picture>
+</p>
 
-# Site Log
+<p align="center">
+  An Android app for council officers to photograph site visits, keep notes, and produce a PDF report for each case.<br>
+  Built for West Lindsey District Council's planning work, with modes for Building Control and Planning Enforcement.
+</p>
 
-An Android app for council officers to photograph site visits, keep notes, and produce a PDF report for each case. Built for West Lindsey District Council's planning work, with modes for Building Control and Planning Enforcement.
+<p align="center">
+  <a href="https://github.com/elevensixtyfour/site-log/releases/latest"><b>Download</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/Site%20Log%20User%20Guide.pdf">User guide (PDF)</a>
+  &nbsp;·&nbsp;
+  <a href="docs/Site%20Log%20User%20Guide.docx">Word version</a>
+  &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-**Current version: 0.9.3**. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+<p align="center"><b>Current version: 0.9.3</b></p>
 
-📖 **[User guide (PDF)](docs/Site%20Log%20User%20Guide.pdf)**: how to set up and use the app, with screenshots. It is updated with every release. Also available as a [Word document](docs/Site%20Log%20User%20Guide.docx).
+---
 
 ## What it does
 
@@ -51,7 +67,7 @@ export JAVA_HOME=/path/to/jdk-17
 |---|---|
 | `app/src/main/java/app/sitelog/` | The app (Kotlin, Jetpack Compose). `Model.kt`: sites, references, modes and visits. `Camera.kt`, `SitePdf.kt` + `PdfWriter.kt` (the PDF), `Portal.kt` + `Applications.kt` (planning portal), `Updater.kt` |
 | `app/src/test/` | JVM unit tests |
-| `tools/make-icon.py` | Generates the launcher icon |
+| `tools/make-icon.py`, `make-banner.py` | Generate the launcher icon and the README banner |
 | `tools/guide/make-guide.js`, `make-pdf.sh` | Build the user guide (Word, then PDF) |
 | `scripts/publish-release.sh` | Publishes a build as a GitHub release, with the user guide attached |
 
