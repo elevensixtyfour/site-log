@@ -39,7 +39,7 @@ GLYPHS = {
     " ": ["..", "..", "..", "..", "..", "..", ".."],
 }
 TITLE = "SITE LOG"
-TAGLINE = "SITE VISIT PHOTOS  ·  PDF REPORTS  ·  ANDROID"
+TAGLINE = "SITE VISIT PHOTOS  ·  PDF REPORTS  ·  APPLICATION LOGGING"
 
 
 def draw_banner(dark: bool) -> Image.Image:
