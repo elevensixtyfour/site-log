@@ -37,8 +37,9 @@ android {
         //          0.9.2 no crash when the shutter is tapped before the camera has started
         //          0.9.3 updates come only from GitHub Releases (no other release server)
         //          0.9.4 no explainer under the description box when adding a site by hand
-        versionCode = 17
-        versionName = "0.9.4"
+        //          0.10  on-device AI for site notes: Tidy (Gemini Nano) and Dictate (on-device speech)
+        versionCode = 18
+        versionName = "0.10"
     }
 
     buildTypes {
@@ -118,6 +119,10 @@ dependencies {
     implementation("androidx.camera:camera-view:$camerax")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("io.coil-kt:coil-compose:2.7.0")
+    // On-device AI (Gemini Nano through Android AICore): tidies site notes. Nothing leaves the phone.
+    implementation("com.google.mlkit:genai-proofreading:1.0.0-beta1")
+    implementation("com.google.mlkit:genai-rewriting:1.0.0-beta1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.8.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }

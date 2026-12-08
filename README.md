@@ -20,7 +20,7 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center"><b>Current version: 0.9.4</b></p>
+<p align="center"><b>Current version: 0.10</b></p>
 
 ---
 
@@ -29,6 +29,7 @@
 - **Sites by reference.** Planning applications (`WL/2026/01234`) and pre-apps (`PRE/2026/00264`). Building Control and Enforcement cases take any reference you type.
 - **Camera built for site work.** The shutter sits on the right-hand side. There are lens buttons (ultra-wide and telephoto where the phone has them), exposure, a grid, and GPS tagging. You can also import photos from the gallery.
 - **PDF report.** The front page shows the reference, address, proposal or description, visit dates, officer and a boxed **Site notes** panel. The photos follow with captions, times and positions. An optional OpenStreetMap page at the end shows where each photo was taken.
+- **On-device help with notes.** **Dictate** types what you say, and **Tidy** fixes spelling and grammar or rewrites notes clearly. Both run on the phone itself (Gemini Nano and Android's on-device speech recognition), so notes are never sent anywhere. They appear only on phones that support them.
 - **Upload or share.** The PDF goes to the OneDrive app's Upload screen, or to any app through Share.
 - **Visit calendar.** Visits are logged from photo dates, or added by hand. Press and hold a visit to remove it. A month can be shared as text.
 - **Applications tab (Planning).** Lists every live application on West Lindsey's public planning portal. You can filter by case officer, search, sort, and show or hide fields. Selected applications can be added to today's or tomorrow's visits. Sites already visited and uploaded drop off the list.

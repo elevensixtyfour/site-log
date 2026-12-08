@@ -2,6 +2,12 @@
 
 Each release is tagged `v<version>` on GitHub, with `SiteLog-v<version>.apk` attached.
 
+## 0.10 — 8 Dec 2026
+- **Tidy** in Site notes fixes spelling and grammar, or rewrites notes clearly. Uses Gemini Nano on the phone; shown only on phones that support it.
+- **Dictate** in Site notes types what you say, using the phone's own speech recognition (UK English, Android 12+).
+- Settings → On-device AI shows what this phone supports, with the one-time model download.
+- Notes never leave the phone: no cloud AI or cloud speech is used.
+
 ## 0.9.4 — 2 Dec 2026
 - Adding a site by hand: removed the explainer text under the description box.
 

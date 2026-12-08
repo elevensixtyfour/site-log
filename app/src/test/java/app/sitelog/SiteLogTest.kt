@@ -325,3 +325,37 @@ class UpdaterParseTest {
         assertNull(r.sha256)
     }
 }
+
+class NoteAssistTest {
+    @Test fun shortLinesStayWhole() {
+        assertEquals(listOf("Rear extension, 3 m deep."), NoteAssist.splitLong("Rear extension, 3 m deep.", 600))
+    }
+
+    @Test fun longLineSplitsAtSentences() {
+        val line = "First sentence here. Second one is a bit longer. Third."
+        val parts = NoteAssist.splitLong(line, 30)
+        assertEquals(listOf("First sentence here.", "Second one is a bit longer.", "Third."), parts)
+        parts.forEach { assert(it.length <= 30) }
+    }
+
+    @Test fun veryLongSentenceSplitsAtWords() {
+        val line = (1..40).joinToString(" ") { "word$it" }
+        val parts = NoteAssist.splitLong(line, 50)
+        assert(parts.size > 1)
+        parts.forEach { assert(it.length <= 50) { it } }
+        assertEquals(line, parts.joinToString(" "))
+    }
+
+    @Test fun mapChunksKeepsLinesAndBlankLines() = kotlinx.coroutines.runBlocking {
+        val out = NoteAssist.mapChunks("one\n\ntwo", 600) { it.uppercase() }
+        assertEquals("ONE\n\nTWO", out)
+    }
+
+    @Test fun dictatedPhrasesBecomeSentences() {
+        assertEquals("Hedge approx 2 m", NoteAssist.appendDictated("", "hedge approx 2 m"))
+        assertEquals("Hedge. Neighbour present", NoteAssist.appendDictated("Hedge", "neighbour present"))
+        assertEquals("Hedge. Neighbour present", NoteAssist.appendDictated("Hedge.", "neighbour present"))
+        assertEquals("Hedge\nNeighbour", NoteAssist.appendDictated("Hedge\n", "neighbour"))
+        assertEquals("Hedge", NoteAssist.appendDictated("Hedge", "  "))
+    }
+}

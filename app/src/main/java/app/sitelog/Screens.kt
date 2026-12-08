@@ -737,6 +737,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             )
             SectionHeader("Appearance")
             ToggleRow("Dark mode", null, dark, Store::setDarkMode)
+            AiSettings()
             SectionHeader("Updates")
             ToggleRow("Check automatically", "Checks GitHub for a new version.", autoUpdate) { autoUpdate = it; Store.setAutoUpdate(it) }
             val latest = up.latest
@@ -898,6 +899,7 @@ private fun NotesDialog(ref: String, initial: String, onDismiss: () -> Unit) {
                     minLines = 6, maxLines = 14, colors = fqFieldColors(),
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
+                NoteTools(text) { text = it }
             }
         },
         confirmButton = {

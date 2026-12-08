@@ -139,6 +139,11 @@ const doc = new Document({
       n("Tap **SAVE**.", "n5"),
       p("The notes are printed in a box headed **SITE NOTES** on the front page of the PDF, under the application details, whether you upload it to OneDrive or share it. Long notes carry on to the next page, so nothing is cut off. You can change them at any time; the next PDF picks up the change."),
       figs([["notes-editor", "Writing notes"], ["site-notes", "Notes on the site screen"], ["pdf-cover", "The PDF front page", 200]]),
+      h2("Dictate and Tidy"),
+      p("On phones that support them, two buttons appear under the notes box. Both run on the phone itself, so your notes are never sent anywhere. On other phones the buttons don't appear and the notes box works as before. **Settings → On-device AI** shows what your phone supports."),
+      b("**DICTATE** types what you say (UK English, Android 12 or later). The first time, allow Site Log to use the microphone. Speak your notes; each phrase is added as a sentence. Tap **STOP** when you're done."),
+      b("**TIDY** fixes spelling and grammar, or rewrites the notes in clear, formal English. It uses Gemini Nano, Google's on-device AI. Pick a style, check the result, then tap **USE THIS** or **KEEP MINE**. The first run may take a few minutes while Android downloads the model."),
+      p("Always read tidied notes before saving: the wording may change, and they are your record of the visit."),
 
       h1("8. Making and uploading the PDF"),
       n("On the site screen, tap **Upload to OneDrive**.", "n4"),
